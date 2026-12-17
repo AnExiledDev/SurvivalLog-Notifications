@@ -2,9 +2,10 @@
 
 ## 0.4.12
 
+- **Warning:** needs Exiled's Toolkit 0.19.0 or newer. Update the Toolkit first.
 - If a notification history file is there but can't be opened, Notifications now leaves it alone and says so in the log. Before, it could treat the file as missing and save a new history over it.
 - Notifications does a little less work while you play.
-- Made for Survival Log 1.1.21671.
+- Made for Survival Log 1.2.24402.
 
 ## 0.4.11
 
