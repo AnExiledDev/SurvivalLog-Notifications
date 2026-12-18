@@ -44,6 +44,48 @@ public class SaveFollowerTests
     }
 
     [Fact]
+    public void PlayWithNoSaveNameYetIsReadOnceASecond()
+    {
+        InPlay(null);
+        _follower.PlayStarted();
+
+        _follower.Tick(0);
+        _follower.Tick(0.1);
+        _follower.Tick(0.9);
+        _follower.Tick(1);
+        _follower.Tick(1.5);
+
+        Assert.Equal(2, _play.Reads);
+
+        InPlay("save1");
+        _follower.Tick(2);
+        _follower.Tick(2.1);
+        _follower.Tick(5);
+
+        Assert.Equal(3, _play.Reads);
+        Assert.Equal(new[] { "kept" }, KeptIn("save1.json"));
+    }
+
+    [Fact]
+    public void GoingBackToTheMenuPutsTheHistoryAwayWhenPlayEnds()
+    {
+        InPlay("save1");
+        _follower.PlayStarted();
+        _follower.Tick(0);
+        _ledger.Record(Make.Toast(1, "before"), null, null);
+
+        _follower.PlayEnding();
+        _follower.Tick(1);
+        _play.InGame = false;
+        _follower.Tick(2);
+        _follower.Tick(3);
+
+        Assert.Null(_ledger.Current);
+        Assert.Equal(new[] { "before" }, _store.SavedTitles("save1.json"));
+        Assert.Equal(3, _play.Reads);
+    }
+
+    [Fact]
     public void EachStartIsReadAgain()
     {
         InPlay("save1");
