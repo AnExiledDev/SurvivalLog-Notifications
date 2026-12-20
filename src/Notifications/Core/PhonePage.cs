@@ -28,35 +28,6 @@ public static class PhoneView
     public const string Message = "msg";
     public const string Mod = "mod";
 
-    private static readonly (string Key, string English, string Chinese)[] Words =
-    {
-        ("title", "Notifications", "通知"),
-        ("new", "new", "条未读"),
-        ("all", "All", "全部"),
-        ("unread", "New", "未读"),
-        ("popup", "Popups", "弹窗"),
-        ("msg", "Messages", "提示"),
-        ("mod", "Mods", "模组"),
-        ("today", "TODAY", "今天"),
-        ("open", "Open popup", "打开弹窗"),
-        ("openPlain", "Open", "打开"),
-        ("markRead", "Mark all read", "全部已读"),
-        ("clear", "Clear list", "清空列表"),
-        ("clearAsk", "Clear the list?", "清空列表？"),
-        ("yes", "Clear", "清空"),
-        ("no", "Keep", "保留"),
-        ("kept", "Notices for this save: {0} of {1}", "本存档的通知：{0} / {1}"),
-        ("more", "+{0} more", "另有 {0} 种"),
-        ("hintPopup", "Opens the popup as usual", "正常打开弹窗"),
-        ("hintNone", "No popup for this notice", "此通知没有弹窗"),
-        ("emptyTitle", "No notices yet", "暂无通知"),
-        ("emptyHint", "Popups, game messages and mod notices from this save will show here.", "本存档的弹窗、游戏提示和模组通知都会显示在这里。"),
-        ("emptyFilter", "Nothing in this filter", "此分类暂无通知"),
-        ("seeAll", "See all", "查看全部"),
-        ("recent", "NOTIFICATIONS", "通知"),
-        ("game", "Game", "游戏"),
-    };
-
     /// <summary>Without the game's tables: item names fall back to their numbers and nothing has a picture.</summary>
     public static string Json(History? history, bool isChinese) => Json(history, new NoWords(isChinese), null);
 
@@ -101,13 +72,13 @@ public static class PhoneView
         },
     };
 
-    private static bool IsGame(HistoryEntry entry) => entry.Content.Source == NoteTexts.Source(false) || entry.Content.Source == NoteTexts.Source(true);
+    private static bool IsGame(HistoryEntry entry) => NoteTexts.IsGameSource(entry.Content.Source);
 
     /// <summary>Opens the view object and writes everything before its rows; the page's words only when asked.</summary>
     internal static void WriteHeader(Utf8JsonWriter json, History? history, IViewWords words, int? today, bool withText)
     {
         json.WriteStartObject();
-        json.WriteString("label", words.IsChinese ? "通知" : "Notifications");
+        json.WriteString("label", NoteTexts.PhoneLabel.Pick(words.IsChinese));
         json.WriteNumber("unread", history?.UnreadCount ?? 0);
         json.WriteNumber("mark", history?.LatestMark ?? 0);
         json.WriteNumber("kept", history?.Entries.Count ?? 0);
@@ -119,7 +90,7 @@ public static class PhoneView
 
         json.WriteStartObject("text");
 
-        foreach (var (key, english, chinese) in Words) json.WriteString(key, words.IsChinese ? chinese : english);
+        foreach (var (key, phrase) in NoteTexts.PhoneWords) json.WriteString(key, phrase.Pick(words.IsChinese));
 
         json.WriteEndObject();
     }

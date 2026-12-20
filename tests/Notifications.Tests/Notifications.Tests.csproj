@@ -14,6 +14,9 @@
   <!-- The pure core and the history files are compiled straight in, so the tests need none of the game, BepInEx or Toolkit assemblies. -->
   <ItemGroup>
     <Compile Include="..\..\src\Notifications\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+    <Compile Include="$(ToolkitSrc)\Core\JsText.cs" Link="Toolkit\JsText.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\Phrase.cs" Link="Toolkit\Phrase.cs" />
+    <Compile Include="$(ToolkitSrc)\Core\TextsCheck.cs" Link="Toolkit\TextsCheck.cs" />
     <Compile Include="..\..\src\Notifications\Adapters\HistoryFiles.cs" Link="Adapters\HistoryFiles.cs" />
   </ItemGroup>
 

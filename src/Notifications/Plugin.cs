@@ -12,11 +12,11 @@ using Notifications.Core;
 namespace Notifications;
 
 [BepInPlugin(Guid, "Notifications", Version)]
-[BepInDependency(ExiledToolkit.Plugin.Guid, ">=0.19.0")]
+[BepInDependency(ExiledToolkit.Plugin.Guid, ">=0.34.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.notifications";
-    private const string Version = "0.4.12";
+    private const string Version = "0.4.13";
 
     /// <summary>How long quitting waits for the history to reach the disk.</summary>
     private static readonly System.TimeSpan QuitWait = System.TimeSpan.FromSeconds(2);

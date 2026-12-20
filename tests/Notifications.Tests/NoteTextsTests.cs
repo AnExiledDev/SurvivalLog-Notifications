@@ -110,6 +110,15 @@ public class NoteTextsTests
     }
 
     [Fact]
+    public void WithoutTheGamesTextAChineseWaveReportUsesTheModsChinese()
+    {
+        var note = NoteTexts.Wave(new FakeWords(isChinese: true), new Reopen.Wave(4, 30, 2, 1, ""));
+
+        Assert.Equal("第4波已击退", note.Title);
+        Assert.Equal("击杀 30，装置损耗 2，门窗损耗 1", note.Body);
+    }
+
+    [Fact]
     public void ASkillLevelUpNamesTheSkillItsLevelAndWhatItUnlocks()
     {
         var skill = new Reopen.Skill(new Dictionary<string, string> { ["SystemName"] = "Cooking", ["NewLevel"] = "3", ["UnlockedAbility"] = "Stew\nSoup" });

@@ -22,9 +22,9 @@ Notifications adds nothing to your save and does not edit game files. The lists 
 
 ## Requirements
 
-- Survival Log 1.2.24402. A game update can break the mod until it's updated.
+- Survival Log 1.2.24510. A game update can break the mod until it's updated.
 - The [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12), the BepInEx 6 (IL2CPP) build for the game.
-- **Exiled's Toolkit** 0.19.0 or newer, which draws the toasts and applies changed settings at once. Notifications does not load without it.
+- **Exiled's Toolkit** 0.34.0 or newer, which draws the toasts and applies changed settings at once. Notifications does not load without it.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
 
 ## Install

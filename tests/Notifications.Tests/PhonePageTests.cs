@@ -177,7 +177,7 @@ public class PhoneViewTests
         Assert.Equal(0, view.RootElement.GetProperty("rows").GetArrayLength());
     }
 
-    private static List<JsonElement> Rows(string json) => JsonDocument.Parse(json).RootElement.GetProperty("rows").EnumerateArray().ToList();
+    internal static List<JsonElement> Rows(string json) => JsonDocument.Parse(json).RootElement.GetProperty("rows").EnumerateArray().ToList();
 }
 
 public class PhoneListTests
