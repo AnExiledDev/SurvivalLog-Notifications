@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.14
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.
+- Cleaned up the unread count on the phone app so it can be translated. Nothing you see changes.
+
 ## 0.4.13
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.

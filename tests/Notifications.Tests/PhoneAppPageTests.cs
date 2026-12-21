@@ -33,6 +33,23 @@ public class PhoneAppPageTests
         Assert.Equal("暂无通知", page.TextAt(".slnotify-view .sn-et"));
     }
 
+    // The count sits where each language puts it, so the line comes whole from the words, never built here.
+    [Theory]
+    [InlineData(false, "2 new")]
+    [InlineData(true, "2 \u6761\u672a\u8bfb")]
+    public void TheUnreadCountReadsAsOneLineInTheGameLanguage(bool isChinese, string expected)
+    {
+        var page = PageScript.WithPhone();
+        var history = new History();
+
+        history.Record(Make.Toast(1, "a"), null, null);
+        history.Record(Make.Toast(2, "b"), null, null);
+        page.Install(history, isChinese: isChinese);
+        page.Click(".is-slnotify");
+
+        Assert.Equal(expected, page.TextAt(".slnotify-view .sn-new"));
+    }
+
     [Fact]
     public void SendingTheScriptAgainAddsNoSecondApp()
     {

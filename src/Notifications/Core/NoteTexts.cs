@@ -77,7 +77,7 @@ public static class NoteTexts
     public static readonly (string Key, Phrase Phrase)[] PhoneWords =
     {
         ("title", PhoneLabel),
-        ("new", new("new", "条未读")),
+        ("new", new("{0} new", "{0} 条未读")),
         ("all", new("All", "全部")),
         ("unread", new("New", "未读")),
         ("popup", new("Popups", "弹窗")),

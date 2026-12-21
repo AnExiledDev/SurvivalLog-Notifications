@@ -711,7 +711,7 @@
         var hasDay = typeof view.today === 'number';
 
         setText(refs.name, view.label);
-        setText(refs.fresh, view.unread + ' ' + word('new'));
+        setText(refs.fresh, word('new').replace('{0}', String(view.unread)));
         show(refs.fresh, view.unread > 0);
 
         if (refs.readAll.getAttribute('data-tip') !== tip) refs.readAll.setAttribute('data-tip', tip);
