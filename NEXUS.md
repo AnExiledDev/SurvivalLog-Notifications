@@ -22,7 +22,7 @@ Popups that ask you to choose something, such as events and the item pickup wind
 
 Notifications adds nothing to your save and does not edit game files. The lists are kept in separate files next to the mod's settings. You can remove the mod at any time.
 
-Works in English and Chinese.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting.
 
 [size=5]Known issues[/size]
 [list]
@@ -36,7 +36,7 @@ Works in English and Chinese.
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24510. A game update can break the mod until it's updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break the mod until it's updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*]Exiled's Toolkit 0.34.0 or newer, which draws the toasts and applies changed settings at once. Notifications does not load without it.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.[/*]
@@ -84,7 +84,7 @@ Survival Log 会为许多只需看一眼的事情弹出窗口、打断游戏：�
 
 Notifications 不会往存档里写入任何内容，也不会修改游戏文件。列表单独保存在模组设置旁边的文件里。你可以随时移除这个模组。
 
-支持英文和中文。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。
 
 [size=5]已知问题[/size]
 [list]
@@ -97,7 +97,7 @@ Notifications 不会往存档里写入任何内容，也不会修改游戏文件
 
 [size=5]前置要求[/size]
 [list]
-[*]Survival Log 1.2.24510。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]Survival Log 1.2.24806。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*]Exiled's Toolkit 0.34.0 或更新版本，用于显示提示，并让改动的设置立即生效。没有它，Notifications 无法加载。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里用它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。[/*]

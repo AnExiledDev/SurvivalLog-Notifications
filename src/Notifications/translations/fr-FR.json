@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "language": "fr-FR",
+  "name": "Français",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "Notifications.NoteTexts.GameSource": {
+      "en": "Game",
+      "zh": "游戏",
+      "text": "Jeu"
+    },
+    "Notifications.NoteTexts.DroneArrived": {
+      "en": "Drone delivery arrived",
+      "zh": "无人机送货到了",
+      "text": "Livraison par drone arrivée"
+    },
+    "Notifications.NoteTexts.BasketBackTitle": {
+      "en": "The basket is back",
+      "zh": "篮子回来了",
+      "text": "Le panier est de retour"
+    },
+    "Notifications.NoteTexts.BasketBackBody": {
+      "en": "The return gifts are in the basket.",
+      "zh": "回礼已经放在篮子里。",
+      "text": "Les cadeaux reçus en retour sont dans le panier."
+    },
+    "Notifications.NoteTexts.MoreKinds": {
+      "en": "+{0} more",
+      "zh": "另有 {0} 种",
+      "text": "+{0} de plus"
+    },
+    "Notifications.NoteTexts.Level": {
+      "en": "Lv.{0}",
+      "zh": "Lv.{0}",
+      "text": "Niv. {0}"
+    },
+    "Notifications.NoteTexts.Comma": {
+      "en": ", ",
+      "zh": "，",
+      "text": ", "
+    },
+    "Notifications.NoteTexts.PhoneLabel": {
+      "en": "Notifications",
+      "zh": "通知",
+      "text": "Notifications"
+    },
+    "Notifications.NoteTexts.PhoneWords.new": {
+      "en": "{0} new",
+      "zh": "{0} 条未读",
+      "text": "Non lues : {0}"
+    },
+    "Notifications.NoteTexts.PhoneWords.all": {
+      "en": "All",
+      "zh": "全部",
+      "text": "Tous"
+    },
+    "Notifications.NoteTexts.PhoneWords.unread": {
+      "en": "Unread",
+      "zh": "未读",
+      "text": "Non lues"
+    },
+    "Notifications.NoteTexts.PhoneWords.popup": {
+      "en": "Popups",
+      "zh": "弹窗",
+      "text": "Fenêtres"
+    },
+    "Notifications.NoteTexts.PhoneWords.msg": {
+      "en": "Messages",
+      "zh": "提示",
+      "text": "Messages"
+    },
+    "Notifications.NoteTexts.PhoneWords.mod": {
+      "en": "Mods",
+      "zh": "模组",
+      "text": "Mods"
+    },
+    "Notifications.NoteTexts.PhoneWords.today": {
+      "en": "TODAY",
+      "zh": "今天",
+      "text": "AUJOURD'HUI"
+    },
+    "Notifications.NoteTexts.PhoneWords.open": {
+      "en": "Open popup",
+      "zh": "打开弹窗",
+      "text": "Ouvrir la fenêtre"
+    },
+    "Notifications.NoteTexts.PhoneWords.openPlain": {
+      "en": "Open",
+      "zh": "打开",
+      "text": "Ouvrir"
+    },
+    "Notifications.NoteTexts.PhoneWords.markRead": {
+      "en": "Mark all read",
+      "zh": "全部已读",
+      "text": "Tout marquer comme lu"
+    },
+    "Notifications.NoteTexts.PhoneWords.clear": {
+      "en": "Clear list",
+      "zh": "清空列表",
+      "text": "Vider la liste"
+    },
+    "Notifications.NoteTexts.PhoneWords.clearAsk": {
+      "en": "Clear the list?",
+      "zh": "清空列表？",
+      "text": "Vider la liste ?"
+    },
+    "Notifications.NoteTexts.PhoneWords.yes": {
+      "en": "Clear",
+      "zh": "清空",
+      "text": "Vider"
+    },
+    "Notifications.NoteTexts.PhoneWords.no": {
+      "en": "Keep",
+      "zh": "保留",
+      "text": "Garder"
+    },
+    "Notifications.NoteTexts.PhoneWords.kept": {
+      "en": "Notices for this save: {0} of {1}",
+      "zh": "本存档的通知：{0} / {1}",
+      "text": "Notifications de cette sauvegarde : {0} sur {1}"
+    },
+    "Notifications.NoteTexts.PhoneWords.hintPopup": {
+      "en": "Opens the popup as usual",
+      "zh": "正常打开弹窗",
+      "text": "Ouvre la fenêtre comme d'habitude"
+    },
+    "Notifications.NoteTexts.PhoneWords.hintNone": {
+      "en": "No popup for this notice",
+      "zh": "此通知没有弹窗",
+      "text": "Pas de fenêtre pour cette notification"
+    },
+    "Notifications.NoteTexts.PhoneWords.emptyTitle": {
+      "en": "No notices yet",
+      "zh": "暂无通知",
+      "text": "Aucune notification pour l'instant"
+    },
+    "Notifications.NoteTexts.PhoneWords.emptyHint": {
+      "en": "Popups, game messages and mod notices from this save will show here.",
+      "zh": "本存档的弹窗、游戏提示和模组通知都会显示在这里。",
+      "text": "Les fenêtres, les messages du jeu et les notifications des mods de cette sauvegarde s'afficheront ici."
+    },
+    "Notifications.NoteTexts.PhoneWords.emptyFilter": {
+      "en": "Nothing in this filter",
+      "zh": "此分类暂无通知",
+      "text": "Rien dans ce filtre"
+    },
+    "Notifications.NoteTexts.PhoneWords.seeAll": {
+      "en": "See all",
+      "zh": "查看全部",
+      "text": "Tout voir"
+    },
+    "Notifications.NoteTexts.PhoneWords.recent": {
+      "en": "NOTIFICATIONS",
+      "zh": "通知",
+      "text": "NOTIFICATIONS"
+    },
+    "Notifications.about.Name": {
+      "en": "Notifications",
+      "zh": "通知",
+      "text": "Notifications"
+    },
+    "Notifications.about.Description": {
+      "en": "Turns the game's interrupting popups into toasts, and keeps every notice in a Notifications app on your phone. Needs Exiled's Toolkit.",
+      "zh": "把游戏打断操作的弹窗改为提示，并把每条通知保存在手机的「通知」应用里。需要 Exiled's Toolkit。",
+      "text": "Remplace les fenêtres qui interrompent le jeu par de courtes notifications, et les garde toutes dans une appli Notifications sur votre téléphone. Nécessite Exiled's Toolkit."
+    },
+    "Notifications.config.Basket.BasketBack": {
+      "en": "Show a \"The basket is back\" toast when your neighbor's or companion's basket comes back with return gifts, and keep it in the phone's Notifications app.",
+      "zh": "邻居或同行者的「篮子」带着回礼回来时显示「篮子回来了」提示，并记入手机「通知」。",
+      "text": "Affiche une notification « Le panier est de retour » quand le panier de votre voisin ou de votre compagnon revient avec des cadeaux, et la garde dans l'appli Notifications du téléphone."
+    },
+    "Notifications.config.GameToasts.PopText": {
+      "en": "Show the game's short messages (such as not enough stamina) as toasts. Identical messages in a row merge into one toast with a count. All of them go into the phone's Notifications app.",
+      "zh": "把游戏的简短提示（例如精力不足）改为本模组的提示显示。连续出现的相同提示会合并为一条并显示次数。所有提示都会记入手机「通知」。",
+      "text": "Affiche les courts messages du jeu (comme le manque d'endurance) sous forme de notifications. Les messages identiques qui se suivent sont réunis en une seule notification avec leur nombre. Ils vont tous dans l'appli Notifications du téléphone."
+    },
+    "Notifications.config.GameToasts.SystemUnlock": {
+      "en": "Show system unlocks as toasts, and keep them in the phone's Notifications app.",
+      "zh": "系统解锁改为提示显示，并记入手机「通知」。",
+      "text": "Affiche les déblocages de systèmes sous forme de notifications, et les garde dans l'appli Notifications du téléphone."
+    },
+    "Notifications.config.GameToasts.CharacterUnlock": {
+      "en": "Show new survivor unlocks as toasts, and keep them in the phone's Notifications app.",
+      "zh": "新幸存者解锁改为提示显示，并记入手机「通知」。",
+      "text": "Affiche les déblocages de nouveaux survivants sous forme de notifications, et les garde dans l'appli Notifications du téléphone."
+    },
+    "Notifications.config.GameToasts.KeepGameToastLook": {
+      "en": "Let the game show its short messages and unlocks as usual, and only copy them into the phone's Notifications app. When this is off, they show as toasts instead, and Exiled's Toolkit's Seconds setting decides how long they stay on screen (7 seconds by default).",
+      "zh": "简短提示和解锁照常由游戏显示，只把它们记入手机「通知」。关闭时改为提示显示，停留时间由 Exiled's Toolkit 的 Seconds 设置决定（默认 7 秒）。",
+      "text": "Laisse le jeu afficher ses courts messages et ses déblocages comme d'habitude, et les copie seulement dans l'appli Notifications du téléphone. Si c'est désactivé, ils s'affichent sous forme de notifications du mod, et le réglage Seconds d'Exiled's Toolkit décide combien de temps elles restent à l'écran (7 secondes par défaut)."
+    },
+    "Notifications.config.Popups.WishFulfilled": {
+      "en": "Show a toast instead of the popup when a wish comes true. Click the toast, or the entry in the phone's Notifications app, to open the popup.",
+      "zh": "愿望达成时显示提示，不再弹出窗口。点击提示或手机「通知」里的记录可打开原窗口。",
+      "text": "Affiche une notification au lieu de la fenêtre quand un souhait est exaucé. Cliquez sur la notification, ou sur son entrée dans l'appli Notifications du téléphone, pour ouvrir la fenêtre."
+    },
+    "Notifications.config.Popups.ItemsReceived": {
+      "en": "Show a toast instead of the received-items popup (bumper harvests, first-time dishes, rewards). Click it to open the popup. The small pickup messages that fade on their own don't change.",
+      "zh": "获得物品时显示提示，不再弹出窗口（丰收、初次烹成、奖励等）。点击提示可打开原窗口。拾取物品时自动消失的小提示保持不变。",
+      "text": "Affiche une notification au lieu de la fenêtre des objets reçus (récoltes abondantes, plats cuisinés pour la première fois, récompenses). Cliquez dessus pour ouvrir la fenêtre. Les petits messages de ramassage qui disparaissent tout seuls ne changent pas."
+    },
+    "Notifications.config.Popups.WaveReport": {
+      "en": "Show a toast instead of the zombie wave report. Click it to open the report. Off by default, so the wave report shows as a popup.",
+      "zh": "尸潮战报改为提示显示，不再弹出窗口。点击提示可打开战报。默认关闭，战报仍以弹窗显示。",
+      "text": "Affiche une notification au lieu du rapport de vague de zombies. Cliquez dessus pour ouvrir le rapport. Désactivé par défaut : le rapport de vague s'affiche alors dans une fenêtre."
+    },
+    "Notifications.config.Popups.SkillLevelUp": {
+      "en": "Show a toast instead of the skill level-up popup. Click it to open the popup.",
+      "zh": "熟练度提升时显示提示，不再弹出窗口。点击提示可打开原窗口。",
+      "text": "Affiche une notification au lieu de la fenêtre de montée de niveau d'une compétence. Cliquez dessus pour ouvrir la fenêtre."
+    },
+    "Notifications.config.Popups.DroneDelivery": {
+      "en": "When a drone comes home, show a \"Drone delivery arrived\" toast instead of the unload popup. Click it to open the popup. If some cargo doesn't fit, it stays in the drone as usual, and the toast has no popup to open.",
+      "zh": "无人机返回时显示「无人机送货到了」提示，不再弹出卸货窗口。点击提示可打开原窗口。放不下的货物照常留在无人机里，此时提示没有可打开的窗口。",
+      "text": "Quand un drone rentre à la maison, affiche une notification « Livraison par drone arrivée » au lieu de la fenêtre de déchargement. Cliquez dessus pour ouvrir la fenêtre. Si une partie de la cargaison ne rentre pas, elle reste dans le drone comme d'habitude, et la notification n'a pas de fenêtre à ouvrir."
+    }
+  }
+}

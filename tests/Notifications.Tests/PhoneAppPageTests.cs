@@ -274,7 +274,7 @@ public class PhoneAppPageTests
         page.Install(history);
         page.Click(".is-slnotify");
 
-        Assert.Equal(new[] { "All 3", "New 1", "Popups 1", "Messages 1", "Mods 1" }, page.Texts(".sn-filters .sn-chip"));
+        Assert.Equal(new[] { "All 3", "Unread 1", "Popups 1", "Messages 1", "Mods 1" }, page.Texts(".sn-filters .sn-chip"));
 
         page.Click(".sn-chip.sn-f-popup");
 

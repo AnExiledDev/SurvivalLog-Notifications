@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "Notifications.NoteTexts.GameSource": {
+      "en": "Game",
+      "zh": "游戏",
+      "text": "ゲーム"
+    },
+    "Notifications.NoteTexts.DroneArrived": {
+      "en": "Drone delivery arrived",
+      "zh": "无人机送货到了",
+      "text": "ドローンの配達が到着"
+    },
+    "Notifications.NoteTexts.BasketBackTitle": {
+      "en": "The basket is back",
+      "zh": "篮子回来了",
+      "text": "かごが戻ってきました"
+    },
+    "Notifications.NoteTexts.BasketBackBody": {
+      "en": "The return gifts are in the basket.",
+      "zh": "回礼已经放在篮子里。",
+      "text": "お返しの品がかごに入っています。"
+    },
+    "Notifications.NoteTexts.MoreKinds": {
+      "en": "+{0} more",
+      "zh": "另有 {0} 种",
+      "text": "他{0}件"
+    },
+    "Notifications.NoteTexts.Level": {
+      "en": "Lv.{0}",
+      "zh": "Lv.{0}",
+      "text": "Lv.{0}"
+    },
+    "Notifications.NoteTexts.Comma": {
+      "en": ", ",
+      "zh": "，",
+      "text": "、"
+    },
+    "Notifications.NoteTexts.PhoneLabel": {
+      "en": "Notifications",
+      "zh": "通知",
+      "text": "通知"
+    },
+    "Notifications.NoteTexts.PhoneWords.new": {
+      "en": "{0} new",
+      "zh": "{0} 条未读",
+      "text": "新着{0}件"
+    },
+    "Notifications.NoteTexts.PhoneWords.all": {
+      "en": "All",
+      "zh": "全部",
+      "text": "すべて"
+    },
+    "Notifications.NoteTexts.PhoneWords.unread": {
+      "en": "Unread",
+      "zh": "未读",
+      "text": "未読"
+    },
+    "Notifications.NoteTexts.PhoneWords.popup": {
+      "en": "Popups",
+      "zh": "弹窗",
+      "text": "ポップアップ"
+    },
+    "Notifications.NoteTexts.PhoneWords.msg": {
+      "en": "Messages",
+      "zh": "提示",
+      "text": "メッセージ"
+    },
+    "Notifications.NoteTexts.PhoneWords.mod": {
+      "en": "Mods",
+      "zh": "模组",
+      "text": "MOD"
+    },
+    "Notifications.NoteTexts.PhoneWords.today": {
+      "en": "TODAY",
+      "zh": "今天",
+      "text": "今日"
+    },
+    "Notifications.NoteTexts.PhoneWords.open": {
+      "en": "Open popup",
+      "zh": "打开弹窗",
+      "text": "ポップアップを開く"
+    },
+    "Notifications.NoteTexts.PhoneWords.openPlain": {
+      "en": "Open",
+      "zh": "打开",
+      "text": "開く"
+    },
+    "Notifications.NoteTexts.PhoneWords.markRead": {
+      "en": "Mark all read",
+      "zh": "全部已读",
+      "text": "すべて既読にする"
+    },
+    "Notifications.NoteTexts.PhoneWords.clear": {
+      "en": "Clear list",
+      "zh": "清空列表",
+      "text": "リストを空にする"
+    },
+    "Notifications.NoteTexts.PhoneWords.clearAsk": {
+      "en": "Clear the list?",
+      "zh": "清空列表？",
+      "text": "リストを空にしますか？"
+    },
+    "Notifications.NoteTexts.PhoneWords.yes": {
+      "en": "Clear",
+      "zh": "清空",
+      "text": "空にする"
+    },
+    "Notifications.NoteTexts.PhoneWords.no": {
+      "en": "Keep",
+      "zh": "保留",
+      "text": "残す"
+    },
+    "Notifications.NoteTexts.PhoneWords.kept": {
+      "en": "Notices for this save: {0} of {1}",
+      "zh": "本存档的通知：{0} / {1}",
+      "text": "このセーブデータの通知：{0}/{1}件"
+    },
+    "Notifications.NoteTexts.PhoneWords.hintPopup": {
+      "en": "Opens the popup as usual",
+      "zh": "正常打开弹窗",
+      "text": "通常どおりポップアップを開きます"
+    },
+    "Notifications.NoteTexts.PhoneWords.hintNone": {
+      "en": "No popup for this notice",
+      "zh": "此通知没有弹窗",
+      "text": "この通知にポップアップはありません"
+    },
+    "Notifications.NoteTexts.PhoneWords.emptyTitle": {
+      "en": "No notices yet",
+      "zh": "暂无通知",
+      "text": "通知はまだありません"
+    },
+    "Notifications.NoteTexts.PhoneWords.emptyHint": {
+      "en": "Popups, game messages and mod notices from this save will show here.",
+      "zh": "本存档的弹窗、游戏提示和模组通知都会显示在这里。",
+      "text": "このセーブデータのポップアップ、ゲームのメッセージ、MODの通知がここに表示されます。"
+    },
+    "Notifications.NoteTexts.PhoneWords.emptyFilter": {
+      "en": "Nothing in this filter",
+      "zh": "此分类暂无通知",
+      "text": "この分類に通知はありません"
+    },
+    "Notifications.NoteTexts.PhoneWords.seeAll": {
+      "en": "See all",
+      "zh": "查看全部",
+      "text": "すべて見る"
+    },
+    "Notifications.NoteTexts.PhoneWords.recent": {
+      "en": "NOTIFICATIONS",
+      "zh": "通知",
+      "text": "通知"
+    },
+    "Notifications.about.Name": {
+      "en": "Notifications",
+      "zh": "通知",
+      "text": "通知"
+    },
+    "Notifications.about.Description": {
+      "en": "Turns the game's interrupting popups into toasts, and keeps every notice in a Notifications app on your phone. Needs Exiled's Toolkit.",
+      "zh": "把游戏打断操作的弹窗改为提示，并把每条通知保存在手机的「通知」应用里。需要 Exiled's Toolkit。",
+      "text": "操作をさえぎるゲームのポップアップを、自然に消える通知に変えます。通知はすべてスマホの「通知」アプリに残ります。Exiled's Toolkitが必要です。"
+    },
+    "Notifications.config.Basket.BasketBack": {
+      "en": "Show a \"The basket is back\" toast when your neighbor's or companion's basket comes back with return gifts, and keep it in the phone's Notifications app.",
+      "zh": "邻居或同行者的「篮子」带着回礼回来时显示「篮子回来了」提示，并记入手机「通知」。",
+      "text": "隣人や同行者のかごがお返しの品を入れて戻ってきたときに「かごが戻ってきました」という通知を表示し、スマホの「通知」アプリに残します。"
+    },
+    "Notifications.config.GameToasts.PopText": {
+      "en": "Show the game's short messages (such as not enough stamina) as toasts. Identical messages in a row merge into one toast with a count. All of them go into the phone's Notifications app.",
+      "zh": "把游戏的简短提示（例如精力不足）改为本模组的提示显示。连续出现的相同提示会合并为一条并显示次数。所有提示都会记入手机「通知」。",
+      "text": "スタミナ不足などのゲームの短いメッセージを通知で表示します。同じメッセージが続くと1つの通知にまとめ、回数を表示します。メッセージはすべてスマホの「通知」アプリに入ります。"
+    },
+    "Notifications.config.GameToasts.SystemUnlock": {
+      "en": "Show system unlocks as toasts, and keep them in the phone's Notifications app.",
+      "zh": "系统解锁改为提示显示，并记入手机「通知」。",
+      "text": "システムの解放を通知で表示し、スマホの「通知」アプリに残します。"
+    },
+    "Notifications.config.GameToasts.CharacterUnlock": {
+      "en": "Show new survivor unlocks as toasts, and keep them in the phone's Notifications app.",
+      "zh": "新幸存者解锁改为提示显示，并记入手机「通知」。",
+      "text": "新しい生存者の解放を通知で表示し、スマホの「通知」アプリに残します。"
+    },
+    "Notifications.config.GameToasts.KeepGameToastLook": {
+      "en": "Let the game show its short messages and unlocks as usual, and only copy them into the phone's Notifications app. When this is off, they show as toasts instead, and Exiled's Toolkit's Seconds setting decides how long they stay on screen (7 seconds by default).",
+      "zh": "简短提示和解锁照常由游戏显示，只把它们记入手机「通知」。关闭时改为提示显示，停留时间由 Exiled's Toolkit 的 Seconds 设置决定（默认 7 秒）。",
+      "text": "短いメッセージと解放は通常どおりゲームが表示し、スマホの「通知」アプリには写しだけを残します。オフにすると代わりにこのMODの通知で表示され、画面に残る時間はExiled's ToolkitのSeconds設定で決まります（デフォルトは7秒）。"
+    },
+    "Notifications.config.Popups.WishFulfilled": {
+      "en": "Show a toast instead of the popup when a wish comes true. Click the toast, or the entry in the phone's Notifications app, to open the popup.",
+      "zh": "愿望达成时显示提示，不再弹出窗口。点击提示或手机「通知」里的记录可打开原窗口。",
+      "text": "願いが叶ったときに、ポップアップの代わりに通知を表示します。通知か、スマホの「通知」アプリの記録をクリックするとポップアップが開きます。"
+    },
+    "Notifications.config.Popups.ItemsReceived": {
+      "en": "Show a toast instead of the received-items popup (bumper harvests, first-time dishes, rewards). Click it to open the popup. The small pickup messages that fade on their own don't change.",
+      "zh": "获得物品时显示提示，不再弹出窗口（丰收、初次烹成、奖励等）。点击提示可打开原窗口。拾取物品时自动消失的小提示保持不变。",
+      "text": "アイテム入手のポップアップ（豊作、初めて作った料理、報酬）の代わりに通知を表示します。クリックするとポップアップが開きます。アイテムを拾ったときに出て自然に消える小さなメッセージは変わりません。"
+    },
+    "Notifications.config.Popups.WaveReport": {
+      "en": "Show a toast instead of the zombie wave report. Click it to open the report. Off by default, so the wave report shows as a popup.",
+      "zh": "尸潮战报改为提示显示，不再弹出窗口。点击提示可打开战报。默认关闭，战报仍以弹窗显示。",
+      "text": "ゾンビのウェーブ報告の代わりに通知を表示します。クリックすると報告が開きます。デフォルトはオフで、ウェーブ報告はポップアップで表示されます。"
+    },
+    "Notifications.config.Popups.SkillLevelUp": {
+      "en": "Show a toast instead of the skill level-up popup. Click it to open the popup.",
+      "zh": "熟练度提升时显示提示，不再弹出窗口。点击提示可打开原窗口。",
+      "text": "スキルのレベルアップのポップアップの代わりに通知を表示します。クリックするとポップアップが開きます。"
+    },
+    "Notifications.config.Popups.DroneDelivery": {
+      "en": "When a drone comes home, show a \"Drone delivery arrived\" toast instead of the unload popup. Click it to open the popup. If some cargo doesn't fit, it stays in the drone as usual, and the toast has no popup to open.",
+      "zh": "无人机返回时显示「无人机送货到了」提示，不再弹出卸货窗口。点击提示可打开原窗口。放不下的货物照常留在无人机里，此时提示没有可打开的窗口。",
+      "text": "ドローンが家に戻ったときに、荷下ろしのポップアップの代わりに「ドローンの配達が到着」という通知を表示します。クリックするとポップアップが開きます。入りきらない荷物は通常どおりドローンに残り、その場合は通知から開けるポップアップはありません。"
+    }
+  }
+}

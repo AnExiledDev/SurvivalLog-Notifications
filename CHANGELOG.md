@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.15
+
+- Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
+- In English, new notifications are marked "Unread" where it said "New".
+- Made for Survival Log 1.2.24806.
+
 ## 0.4.14
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.34.0 or newer.

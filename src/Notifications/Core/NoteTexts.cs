@@ -79,7 +79,7 @@ public static class NoteTexts
         ("title", PhoneLabel),
         ("new", new("{0} new", "{0} 条未读")),
         ("all", new("All", "全部")),
-        ("unread", new("New", "未读")),
+        ("unread", new("Unread", "未读")),
         ("popup", new("Popups", "弹窗")),
         ("msg", new("Messages", "提示")),
         ("mod", new("Mods", "模组")),
