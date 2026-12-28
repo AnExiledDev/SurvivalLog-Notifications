@@ -410,6 +410,9 @@ public abstract record PageMessage
     /// <summary>The player cleared the list, as it stood at this mark.</summary>
     public sealed record Clear(long Mark) : PageMessage;
 
+    /// <summary>The search box took the keyboard (true) or let it go (false).</summary>
+    public sealed record Focus(bool IsTyping) : PageMessage;
+
     public sealed record NoScript : PageMessage;
 
     /// <summary>The page was sent a row by a number it does not know, and wants the whole list.</summary>
@@ -435,6 +438,7 @@ public abstract record PageMessage
             "seen" when long.TryParse(argument, NumberStyles.None, CultureInfo.InvariantCulture, out var mark) => new Seen(mark),
             "read" when long.TryParse(argument, NumberStyles.None, CultureInfo.InvariantCulture, out var row) => new Read(row),
             "clear" when long.TryParse(argument, NumberStyles.None, CultureInfo.InvariantCulture, out var upTo) => new Clear(upTo),
+            "focus" when argument is "0" or "1" => new Focus(argument == "1"),
             "noscript" => new NoScript(),
             "resync" => new Resync(),
             "diag" => new Diag(argument),

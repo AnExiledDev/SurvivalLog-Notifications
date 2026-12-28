@@ -382,6 +382,9 @@
         head.appendChild(day);
         input.setAttribute('type', 'text');
         listen(input, 'input', function () { search(input.value); });
+        // The game keeps the web view's keyboard off, so the plugin turns it on while the box has focus.
+        listen(input, 'focus', function () { post('focus|1'); });
+        listen(input, 'blur', function () { post('focus|0'); });
         find.appendChild(icon(doc, P.find));
         find.appendChild(input);
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using ExiledToolkit;
 using ExiledToolkit.Web;
 using Notifications.Core;
 
@@ -21,6 +22,8 @@ internal sealed class PhoneApp
     private readonly NoticeDesk _desk;
     private readonly Action<string> _log;
     private readonly HashSet<string> _reported = new();
+    private readonly WebKeyboard _keyboard = new();
+    private bool _hasSeenTyping;
     private string? _script;
 
     public PhoneApp(Ledger ledger, NoticeDesk desk, Action<string> log)
@@ -33,6 +36,8 @@ internal sealed class PhoneApp
     public void Tick(double now)
     {
         while (_messages.TryTake(out var message)) Handle(PageMessage.Parse(message));
+
+        LetGoOfKeyboard();
 
         var step = _sync.Next(now, _ledger.Revision);
 
@@ -75,6 +80,10 @@ internal sealed class PhoneApp
                 _ledger.Clear(clear.Mark);
 
                 break;
+            case PageMessage.Focus focus:
+                HoldKeyboard(focus.IsTyping);
+
+                break;
             case PageMessage.NoScript:
                 _sync.ScriptMissing();
 
@@ -93,6 +102,26 @@ internal sealed class PhoneApp
 
                 break;
         }
+    }
+
+    private void HoldKeyboard(bool isTyping)
+    {
+        _hasSeenTyping = false;
+
+        if (isTyping) _keyboard.Claim();
+        else _keyboard.Release();
+    }
+
+    /// <summary>
+    /// A phone that closes takes its page away, and the search box with it, without a word from the page. The Toolkit
+    /// watches the box too: once it has seen the typing and then sees it end, the keyboard goes back.
+    /// </summary>
+    private void LetGoOfKeyboard()
+    {
+        if (!_keyboard.IsClaimed) return;
+
+        if (Typing.IsActive) _hasSeenTyping = true;
+        else if (_hasSeenTyping) HoldKeyboard(false);
     }
 
     private string View() => _list.Json(_ledger.Current, new GameWords(NoteIcons.Get(_log)), GameState.Stamp()?.Day);

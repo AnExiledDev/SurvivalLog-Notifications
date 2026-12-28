@@ -291,6 +291,20 @@ public class PhoneAppPageTests
     }
 
     [Fact]
+    public void TheSearchBoxAsksForTheKeyboardWhileItHasFocus()
+    {
+        var page = PageScript.WithPhone();
+
+        page.Install(new History());
+        page.Click(".is-slnotify");
+        page.Run("var box = phone.document.querySelector('.sn-find input'); box.listeners.focus[0](); box.listeners.blur[0]();");
+
+        Assert.Equal(new[] { "focus|1", "focus|0" }, page.Posted().Where(message => message.StartsWith("focus")));
+        Assert.Equal(new PageMessage.Focus(true), PageMessage.Parse(PageMessage.Prefix + "focus|1"));
+        Assert.Equal(new PageMessage.Focus(false), PageMessage.Parse(PageMessage.Prefix + "focus|0"));
+    }
+
+    [Fact]
     public void ASearchLooksThroughTitlesAndItemsAndTheFilterCountsFollowIt()
     {
         var page = PageScript.WithPhone();
@@ -313,6 +327,23 @@ public class PhoneAppPageTests
         page.Search("");
 
         Assert.Equal(2, page.Count(".slnotify-row"));
+    }
+
+    [Fact]
+    public void ASearchFindsANoticeByTheNameOfAnItemInIt()
+    {
+        var page = PageScript.WithPhone();
+        var history = new History();
+        var words = new FakeWords();
+
+        words.Items[10] = "Wood";
+        history.Record(Make.Toast(1, "Received"), null, Make.Items(null, (10, 4)));
+        history.Record(Make.Toast(2, "Not enough stamina"), null, null);
+        page.Install(history, words, null);
+        page.Click(".is-slnotify");
+        page.Search("wood");
+
+        Assert.Equal(new[] { "Received" }, page.Texts(".slnotify-row .sn-title"));
     }
 
     [Fact]
