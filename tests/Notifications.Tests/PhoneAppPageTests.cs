@@ -81,7 +81,7 @@ public class PhoneAppPageTests
         Assert.Equal(new[] { "Not enough stamina", "Wish fulfilled" }, page.Texts(".slnotify-row .sn-title"));
         Assert.Equal(new[] { "18:00", "07:00" }, page.Texts(".slnotify-row .sn-time"));
         Assert.Equal(new[] { "x3" }, page.Texts(".slnotify-row .sn-count"));
-        Assert.Equal(new[] { "TODAY 第12天", "第3天" }, page.Texts(".sn-divider"));
+        Assert.Equal(new[] { "Today 第12天", "第3天" }, page.Texts(".sn-divider"));
         Assert.Equal("第12天", page.TextAt(".slnotify-view .sn-day"));
     }
 
@@ -146,7 +146,7 @@ public class PhoneAppPageTests
 
         Assert.Equal("No notices yet", page.TextAt(".slnotify-view .sn-et"));
         Assert.True(page.Has(".sn-foot.slnotify-hidden"));
-        Assert.True(page.Has(".sn-filters.slnotify-hidden"));
+        Assert.True(page.Has(".sn-tools.slnotify-hidden"));
     }
 
     [Fact]
@@ -291,6 +291,51 @@ public class PhoneAppPageTests
     }
 
     [Fact]
+    public void ASearchLooksThroughTitlesAndItemsAndTheFilterCountsFollowIt()
+    {
+        var page = PageScript.WithPhone();
+        var history = new History();
+
+        history.Record(Make.Toast(1, "Supply drop"), null, null);
+        history.Record(Make.Toast(2, "Not enough stamina"), null, null);
+        page.Install(history);
+        page.Click(".is-slnotify");
+        page.Search("STAMINA");
+
+        Assert.Equal(new[] { "Not enough stamina" }, page.Texts(".slnotify-row .sn-title"));
+        Assert.Contains("1", page.TextAt(".sn-chip.sn-f-all"));
+
+        page.Search("nothing like this");
+
+        Assert.Equal(0, page.Count(".slnotify-row"));
+        Assert.Equal("Nothing matches.", page.TextAt(".slnotify-view .sn-et"));
+
+        page.Search("");
+
+        Assert.Equal(2, page.Count(".slnotify-row"));
+    }
+
+    [Fact]
+    public void AnUnreadNoticeStaysInTheUnreadListWhileItIsOpen()
+    {
+        var page = PageScript.WithPhone();
+        var history = new History();
+
+        history.Record(Make.Toast(1, "a"), null, null);
+        history.Record(Make.Toast(2, "b"), null, null);
+        page.Install(history);
+        page.Click(".is-slnotify");
+        page.Click(".sn-chip.sn-f-unread");
+        page.ClickRow(history.Entries[1].Seq);
+
+        Assert.Equal(new[] { "b", "a" }, page.Texts(".slnotify-row .sn-title"));
+
+        page.ClickRow(history.Entries[1].Seq);
+
+        Assert.Equal(new[] { "b" }, page.Texts(".slnotify-row .sn-title"));
+    }
+
+    [Fact]
     public void AFilterWithNothingInItSaysSo()
     {
         var page = PageScript.WithPhone();
@@ -336,7 +381,7 @@ public class PhoneAppPageTests
         page.Install(history);
         page.Click(".is-slnotify");
 
-        Assert.Equal("Notices for this save: 1 of " + History.Cap + " Clear list", page.TextAt(".sn-foot"));
+        Assert.Equal("Notices for this save: 1 of " + History.Cap + " Mark all read Clear list", page.TextAt(".sn-foot"));
 
         page.Click(".sn-clear");
 

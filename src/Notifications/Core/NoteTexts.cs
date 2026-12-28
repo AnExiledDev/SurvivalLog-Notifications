@@ -83,7 +83,7 @@ public static class NoteTexts
         ("popup", new("Popups", "弹窗")),
         ("msg", new("Messages", "提示")),
         ("mod", new("Mods", "模组")),
-        ("today", new("TODAY", "今天")),
+        ("today", new("Today", "今天")),
         ("open", new("Open popup", "打开弹窗")),
         ("openPlain", new("Open", "打开")),
         ("markRead", new("Mark all read", "全部已读")),
@@ -99,7 +99,9 @@ public static class NoteTexts
         ("emptyHint", new("Popups, game messages and mod notices from this save will show here.", "本存档的弹窗、游戏提示和模组通知都会显示在这里。")),
         ("emptyFilter", new("Nothing in this filter", "此分类暂无通知")),
         ("seeAll", new("See all", "查看全部")),
-        ("recent", new("NOTIFICATIONS", "通知")),
+        ("recent", PhoneLabel),
+        ("search", new("Search notices", "搜索通知")),
+        ("emptySearch", new("Nothing matches.", "没有匹配项。")),
         ("game", GameSource),
     };
 

@@ -52,6 +52,9 @@ internal sealed class PageScript
     /// <summary>Clicks the first element under the phone that a selector finds.</summary>
     public void Click(string selector) => Run($"phone.document.querySelector('{selector}').click();");
 
+    public void Search(string text) =>
+        Run($"var find = phone.document.querySelector('.sn-find input'); find.value = '{text}'; find.listeners.input[0]();");
+
     public void ClickRow(long seq) =>
         Run($"phone.document.querySelectorAll('.slnotify-row').filter(function (r) {{ return r.getAttribute('data-seq') === '{seq}'; }})[0].click();");
 

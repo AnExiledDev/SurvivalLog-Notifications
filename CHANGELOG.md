@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+- The phone app has a new look that matches the other mods' new screens.
+- New search box: find a notice by its words or by an item in it.
+- A notice you open lists its items one per line, with bigger pictures.
+- "Mark all read" is now a button with words at the bottom, next to "Clear list".
+- Long titles wrap instead of being cut off.
+- Fixed: opening a notice in the Unread list made it disappear. It now stays until you close it.
+
 ## 0.4.15
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.

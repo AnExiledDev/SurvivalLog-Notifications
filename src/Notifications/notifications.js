@@ -31,109 +31,117 @@
         drone: 'M3 6h6 M15 6h6 M6 6v3 M18 6v3 M7 10h10l-1.5 5h-7z M12 15v3 M9.5 20h5',
         unlock: 'M7 11V8a5 5 0 0 1 9.6-2 M5 11h14v9H5z M12 14.5v2',
         msg: 'M4 6h16v10H8l-4 4z',
+        find: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13z M15.5 15.5L20 20',
         warn: 'M12 4l9 16H3z M12 10v4 M12 17v.5',
         plug: 'M9 3v5 M15 3v5 M6 8h12v3a6 6 0 0 1-12 0z M12 17v4'
     };
     // One rule set per kind instead of color-mix, which the game's browser may not have.
-    var KINDS = { success: '140,197,106', info: '217,191,138', warning: '255,200,58', error: '224,97,79' };
+    var KINDS = { success: '116,209,98', info: '201,164,106', warning: '255,176,46', error: '255,107,87' };
     var CSS =
         '.app-dock{flex-wrap:wrap;row-gap:12px}' +
-        '.app.is-slnotify .app-icon{background:linear-gradient(180deg,#ef7f4a 0%,#9c3f1a 100%);border:1px solid rgba(0,0,0,0.25);' +
-        'box-shadow:inset 0 1px 0 rgba(255,215,190,0.5),inset 0 -2px 4px rgba(60,15,0,0.3),0 4px 10px rgba(0,0,0,0.4)}' +
-        '.app.is-slnotify .icon-glyph svg{fill:none;stroke:#2a1800;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}' +
+        '.app.is-slnotify .app-icon{background:#c4552a}' +
+        '.app.is-slnotify .icon-glyph svg{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}' +
         '.slnotify-hidden{display:none !important}' +
         'svg.sn-g{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}' +
-        '.view.slnotify-view{z-index:2;background:radial-gradient(circle at center bottom,rgba(251,176,52,0.20) 0%,transparent 62%),' +
-        'linear-gradient(135deg,rgba(65,52,45,0.96) 0%,rgba(35,28,24,0.98) 100%)}' +
-        '.slnotify-view .title{flex:1;min-width:0}' +
-        '.sn-new{font-size:10px;font-weight:700;letter-spacing:.5px;color:#2a1f10;background:#FFC83A;border-radius:8px;padding:1px 7px;text-shadow:none;text-transform:none;white-space:nowrap}' +
-        '.sn-iconbtn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;cursor:pointer;color:#cbbfa8;border:1px solid transparent;position:relative;flex:none}' +
-        '.sn-iconbtn:hover{background:rgba(251,176,52,0.08);border-color:rgba(255,200,58,0.45);color:#fbb034}' +
-        '.sn-iconbtn.sn-off{opacity:.35;pointer-events:none}' +
-        '.sn-iconbtn:hover::after{content:attr(data-tip);position:absolute;top:32px;right:0;white-space:nowrap;font-size:11px;color:#f0e8d8;background:#1e1812;border:1px solid rgba(220,188,120,0.20);border-radius:4px;padding:3px 8px;z-index:20;text-shadow:none}' +
-        '.sn-day{font-size:11px;font-weight:700;letter-spacing:1px;color:#fbb034;padding:3px 8px;border-radius:4px;border:1px solid rgba(255,255,255,0.18);background:linear-gradient(135deg,rgba(70,60,55,0.95),rgba(45,38,34,0.95));white-space:nowrap;flex:none}' +
-        '.sn-filters{display:flex;gap:6px;padding:10px 14px 8px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,0.05);flex-wrap:wrap}' +
-        '.sn-chip{font-size:12px;padding:4px 10px;border-radius:4px;border:1px solid rgba(220,188,120,0.20);background:rgba(255,240,210,0.05);color:#cbbfa8;cursor:pointer;display:flex;gap:5px;align-items:center;white-space:nowrap}' +
-        '.sn-chip:hover{border-color:rgba(255,200,58,0.6);color:#fff}' +
-        '.sn-chip.sn-on{color:#FFC83A;background:rgba(255,200,58,0.13);border-color:#FFC83A}' +
-        '.sn-chip i{font-style:normal;font-size:10px;color:#7a6e5a}' +
-        '.sn-chip.sn-on i{color:#FFC83A;opacity:.8}' +
-        '.slnotify-view .list-scroll{padding:4px 0 10px}' +
-        '.sn-divider{display:flex;align-items:center;gap:6px;padding:12px 16px 6px;font-size:10px;letter-spacing:2px;color:#a89a82;font-weight:700}' +
-        '.sn-divider::after{content:"";flex:1;height:1px;margin-left:4px;background:linear-gradient(90deg,rgba(255,200,58,0.22),transparent)}' +
-        '.sn-divider b{color:#fbb034;font-weight:700}' +
-        '.slnotify-row{position:relative;display:flex;gap:12px;padding:10px 14px 10px 16px;margin:2px 6px 0;border-radius:6px;cursor:pointer}' +
-        '.slnotify-row:hover{background:rgba(251,176,52,0.05);box-shadow:inset 0 0 0 1px rgba(255,200,58,0.28)}' +
-        '.slnotify-row.is-unread{background:linear-gradient(90deg,rgba(255,200,58,0.09),rgba(255,200,58,0.02) 60%,transparent)}' +
-        '.slnotify-row.is-unread::before{content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#FFC83A;box-shadow:0 0 6px rgba(255,200,58,0.35)}' +
-        '.slnotify-row.is-open{background:rgba(70,58,44,0.6);box-shadow:inset 0 0 0 1px rgba(255,200,58,0.35)}' +
-        '.sn-tile{position:relative;width:40px;height:40px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 2px rgba(0,0,0,0.4)}' +
-        '.sn-tile svg.sn-g{width:20px;height:20px;stroke-width:1.9}' +
-        '.sn-tile img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}' +
-        '.sn-kb{position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2a221b}' +
+        '.view.slnotify-view{z-index:2;background:#17130f;color:#ece6da;font:13px/1.35 "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0;text-shadow:none}' +
+        '.slnotify-view .panel-head{background:#211b16;border-bottom:1px solid #ffffff1c;box-shadow:none;gap:10px;padding:10px 14px}' +
+        '.slnotify-view .panel-head .back{background:#40372d;border:0;border-radius:8px;box-shadow:none}' +
+        '.slnotify-view .panel-head .back:hover{background:#5a4d3e}' +
+        '.slnotify-view .panel-head .title{flex:1;min-width:0;gap:8px;font-size:16px;font-weight:700;color:#f4efe6;letter-spacing:0;text-transform:none;text-shadow:none}' +
+        '.slnotify-view .panel-head .title::before{display:none}' +
+        '.slnotify-view .panel-head .title .t-name{white-space:normal}' +
+        '.sn-new{font-size:11px;font-weight:700;color:#2a1f10;background:#ffc933;border-radius:9px;padding:1px 8px;white-space:nowrap;flex:none}' +
+        '.sn-day{font-size:12px;font-weight:700;color:#a9a196;white-space:nowrap;flex:none}' +
+        '.sn-tools{flex-shrink:0;padding:10px 12px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #ffffff1c}' +
+        '.sn-find{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:8px;background:#0e0b09;border:1px solid #ffffff1c;color:#a9a196}' +
+        '.sn-find:focus-within{border-color:#ffc933}' +
+        '.sn-find svg.sn-g{width:14px;height:14px}' +
+        '.sn-find input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;color:#f4efe6;font:inherit}' +
+        '.sn-find input::placeholder{color:#a9a196}' +
+        '.sn-filters{display:flex;gap:5px;flex-wrap:wrap}' +
+        '.sn-chip{padding:4px 7px;border-radius:8px;border:1px solid transparent;background:#2c251e;color:#d9cfc0;font-size:12px;cursor:pointer;display:flex;gap:5px;align-items:center;white-space:nowrap}' +
+        '.sn-chip:hover{background:#5a4d3e}' +
+        '.sn-chip.sn-on{color:#fff;background:#51442f;border-color:#ffc933}' +
+        '.sn-chip i{font-style:normal;font-size:11px;color:#a9a196}' +
+        '.sn-chip.sn-on i{color:#ffc933}' +
+        '.slnotify-view .list-scroll{padding:2px 12px 12px;background:none}' +
+        '.slnotify-view .list-scroll::-webkit-scrollbar{width:8px}' +
+        '.slnotify-view .list-scroll::-webkit-scrollbar-track{background:none}' +
+        '.slnotify-view .list-scroll::-webkit-scrollbar-thumb{background:#5a4d3e;border-radius:4px}' +
+        '.sn-divider{display:flex;align-items:baseline;gap:6px;padding:12px 0 6px;font-size:13px;font-weight:700;color:#f4efe6}' +
+        '.sn-divider b{color:#ffc933}' +
+        '.slnotify-view .slnotify-row{position:relative;display:flex;align-items:flex-start;gap:11px;padding:9px 10px 9px 11px;margin:0 0 5px;border:0;border-left:3px solid transparent;border-radius:8px;background:#211b16;box-shadow:none;cursor:pointer;transition:none}' +
+        '.slnotify-view .slnotify-row:hover{background:#2c251e}' +
+        '.slnotify-view .slnotify-row.is-unread{border-left-color:#ffc933}' +
+        '.slnotify-view .slnotify-row.is-open{background:#2c251e}' +
+        '.sn-tile{position:relative;width:42px;height:42px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center}' +
+        '.sn-tile svg.sn-g{width:21px;height:21px;stroke-width:1.9}' +
+        '.sn-tile img{width:36px;height:36px;object-fit:contain}' +
+        '.sn-kb{position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#17130f}' +
         '.sn-kb svg.sn-g{width:10px;height:10px;stroke-width:2.6}' +
         '.sn-main{flex:1;min-width:0}' +
         '.sn-top{display:flex;align-items:baseline;gap:6px}' +
-        '.sn-title{font-size:13.5px;font-weight:600;color:#cbbfa8;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
+        '.sn-title{font-size:13.5px;font-weight:600;color:#d9cfc0;min-width:0;overflow-wrap:anywhere}' +
         '.is-unread .sn-title{color:#fff}' +
-        '.sn-count{font-size:10px;font-weight:700;color:#2a1f10;background:#FFC83A;border-radius:7px;padding:0 5px;line-height:14px;flex:none;text-shadow:none}' +
-        '.sn-time{margin-left:auto;font-size:11px;color:#7a6e5a;white-space:nowrap;flex:none}' +
-        '.is-unread .sn-time{color:#fbb034}' +
-        '.sn-src{display:inline-block;font-size:9.5px;padding:0 5px;line-height:15px;border-radius:3px;background:rgba(255,200,58,0.10);color:#FFC83A;border:1px solid rgba(255,200,58,0.35);letter-spacing:.4px;margin-right:6px;vertical-align:1px}' +
-        '.sn-body{font-size:12px;line-height:1.45;color:#a89a82;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
-        '.is-open .sn-body{display:block;color:#cbbfa8}' +
-        '.sn-stats{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:11.5px;color:#a89a82}' +
-        '.sn-stats b{color:#f0e8d8;font-weight:600;margin-left:4px}' +
-        '.sn-stats .sn-up b{color:#8cc56a}' +
-        '.sn-items{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}' +
-        '.sn-item{display:inline-flex;align-items:center;gap:3px;padding:1px 6px 1px 2px;border-radius:4px;background:rgba(20,14,8,0.45);border:1px solid rgba(220,188,120,0.11);font-size:11px;color:#cbbfa8}' +
-        '.sn-item img{width:18px;height:18px;object-fit:contain}' +
-        '.sn-item b{color:#f0e8d8;font-weight:600;margin-left:3px}' +
-        '.sn-item.sn-more{padding:1px 6px;color:#7a6e5a}' +
-        '.sn-acts{display:flex;gap:6px;margin-top:8px;align-items:center}' +
-        '.sn-hint{font-size:10.5px;color:#7a6e5a}' +
-        '.sn-btn{font-size:12px;padding:4px 12px;border-radius:4px;cursor:pointer;color:#f0e8d8;border:1px solid rgba(220,188,120,0.20);background:linear-gradient(180deg,rgba(92,78,60,0.9),rgba(66,55,42,0.92));display:inline-flex;gap:5px;align-items:center;white-space:nowrap}' +
-        '.sn-btn:hover{border-color:#FFC83A}' +
-        '.sn-btn.sn-hot{color:#2a1f10;font-weight:700;border-color:#ffd36a;background:linear-gradient(180deg,#ffd25a,#e8a91c);text-shadow:none}' +
-        '.sn-btn svg.sn-g{width:12px;height:12px}' +
-        '.sn-chev{align-self:center;color:#7a6e5a;flex:none;margin-left:-4px}' +
-        '.slnotify-row:hover .sn-chev{color:#fbb034}' +
-        '.is-open .sn-chev{transform:rotate(90deg);color:#fbb034}' +
-        '.sn-foot{flex-shrink:0;padding:8px 16px 10px;font-size:10.5px;color:#7a6e5a;border-top:1px solid rgba(255,255,255,0.05);display:flex;gap:10px;align-items:center}' +
-        '.sn-kept{flex:1}' +
+        '.sn-count{font-size:11px;font-weight:700;color:#ffc933;flex:none}' +
+        '.sn-time{margin-left:auto;font-size:12px;color:#a9a196;white-space:nowrap;flex:none}' +
+        '.sn-src{color:#ffc933;font-weight:600;margin-right:7px}' +
+        '.sn-body{font-size:12.5px;line-height:1.4;color:#a9a196;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+        '.is-open .sn-body{display:block;color:#d9cfc0}' +
+        '.sn-stats{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:4px;font-size:12.5px;color:#a9a196}' +
+        '.sn-stats b{color:#f4efe6;font-weight:700;margin-left:5px}' +
+        '.sn-stats .sn-up b{color:#74d162}' +
+        '.sn-items{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}' +
+        '.sn-item{display:inline-flex;align-items:center;gap:4px;padding:2px 7px 2px 3px;border-radius:6px;background:#0e0b09;font-size:12px;color:#d9cfc0}' +
+        '.sn-item img{width:22px;height:22px;object-fit:contain}' +
+        '.sn-item b{color:#fff;font-weight:700}' +
+        '.sn-item.sn-more{padding:2px 8px;color:#a9a196}' +
+        '.is-open .sn-items{flex-direction:column;gap:3px}' +
+        '.is-open .sn-item{gap:8px;padding:3px 10px 3px 5px}' +
+        '.is-open .sn-item img{width:30px;height:30px}' +
+        '.is-open .sn-item b{margin-left:auto}' +
+        '.sn-acts{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:9px;align-items:center}' +
+        '.sn-hint{font-size:12px;color:#a9a196}' +
+        '.sn-btn{font-size:12.5px;padding:5px 12px;border-radius:8px;cursor:pointer;color:#f4efe6;background:#40372d;display:inline-flex;gap:6px;align-items:center}' +
+        '.sn-btn:hover{background:#5a4d3e}' +
+        '.sn-btn.sn-hot{color:#2a1f10;font-weight:700;background:#ffc933}' +
+        '.sn-btn.sn-hot:hover{background:#ffd75f}' +
+        '.sn-btn.sn-off{opacity:.4;pointer-events:none}' +
+        '.sn-btn svg.sn-g{width:13px;height:13px}' +
+        '.sn-chev{align-self:center;color:#a9a196;flex:none;margin-left:-4px}' +
+        '.is-open .sn-chev{align-self:flex-start;margin-top:9px;transform:rotate(90deg)}' +
+        '.sn-foot{flex-shrink:0;padding:9px 12px;font-size:12px;color:#a9a196;background:#211b16;border-top:1px solid #ffffff1c;display:flex;flex-wrap:wrap;gap:7px;align-items:center}' +
+        '.sn-kept{flex:1 0 100%}' +
+        '.sn-kept.sn-ask{flex:1 1 0;color:#f4efe6;font-size:13px}' +
         '.sn-more-rows{height:1px}' +
-        '.sn-clear{display:inline-flex;gap:4px;align-items:center;color:#a89a82;cursor:pointer}' +
-        '.sn-clear svg.sn-g{width:12px;height:12px}' +
-        '.sn-clear:hover{color:#e0614f}' +
-        '.sn-ask{color:#f0e8d8}' +
-        '.sn-foot .sn-btn{font-size:11px;padding:2px 10px}' +
-        '.sn-foot .sn-yes{color:#fff;border-color:rgba(224,97,79,0.7);background:linear-gradient(180deg,rgba(170,70,52,0.95),rgba(120,44,32,0.95))}' +
-        '.sn-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:40px 50px;text-align:center}' +
-        '.sn-bell{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,200,58,0.12),transparent 70%);color:#7a6e5a}' +
-        '.sn-bell svg.sn-g{width:44px;height:44px;stroke-width:1.4}' +
-        '.sn-et{font-size:14px;color:#cbbfa8;font-weight:600;letter-spacing:.5px}' +
-        '.sn-eh{font-size:11.5px;color:#7a6e5a;line-height:1.55}' +
+        '.sn-foot .sn-btn.sn-yes{color:#fff;background:#a8432f}' +
+        '.sn-foot .sn-btn.sn-yes:hover{background:#c4543e}' +
+        '.sn-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:40px 40px;text-align:center}' +
+        '.sn-bell{color:#5a4d3e}' +
+        '.sn-bell svg.sn-g{width:48px;height:48px;stroke-width:1.4}' +
+        '.sn-et{font-size:15px;color:#f4efe6;font-weight:700}' +
+        '.sn-eh{font-size:12.5px;color:#a9a196;line-height:1.5}' +
         '.app-grid.slnotify-peeking{flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:6px;padding:18px 16px 12px;min-height:0}' +
-        '.sn-peek{display:flex;flex-direction:column;gap:6px}' +
-        '.sn-peek-head{display:flex;align-items:center;font-size:10px;letter-spacing:2px;color:#a89a82;font-weight:700;padding:0 2px}' +
-        '.sn-peek-head span{flex:1}' +
-        '.sn-seeall{letter-spacing:.5px;font-weight:600;color:#fbb034;cursor:pointer}' +
-        '.sn-card{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer;background:linear-gradient(180deg,rgba(74,64,56,0.55),rgba(40,33,27,0.5));border:1px solid rgba(255,255,255,0.10);box-shadow:0 4px 12px rgba(0,0,0,0.25)}' +
-        '.sn-card:hover{border-color:rgba(255,200,58,0.45)}' +
-        '.sn-card .sn-tile{width:32px;height:32px;border-radius:7px}' +
-        '.sn-card .sn-tile img{width:26px;height:26px}' +
-        '.sn-card .sn-tile svg.sn-g{width:16px;height:16px}' +
+        '.sn-peek{display:flex;flex-direction:column;gap:5px;font:13px/1.35 "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0;text-shadow:none}' +
+        '.sn-peek-head{display:flex;align-items:baseline;gap:10px;font-weight:700;color:#f4efe6;padding:0 2px}' +
+        '.sn-peek-head span:first-child{flex:1}' +
+        '.sn-seeall{font-weight:600;color:#ffc933;cursor:pointer}' +
+        '.sn-seeall:hover{color:#fff}' +
+        '.sn-card{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;cursor:pointer;background:#211b16}' +
+        '.sn-card:hover{background:#2c251e}' +
+        '.sn-card .sn-tile{width:34px;height:34px}' +
+        '.sn-card .sn-tile img{width:29px;height:29px}' +
+        '.sn-card .sn-tile svg.sn-g{width:17px;height:17px}' +
         '.sn-card .sn-kb{display:none}' +
-        '.sn-card .sn-title{color:#fff;font-size:12.5px}' +
-        '.sn-card .sn-body{white-space:nowrap;text-overflow:ellipsis;display:block;font-size:11px;margin-top:1px}' +
-        '.sn-card .sn-time{align-self:flex-start}' +
+        '.sn-card .sn-title{color:#fff;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+        '.sn-card .sn-body{-webkit-line-clamp:1;font-size:12px;margin-top:1px}' +
         kindRules();
 
     var view = { label: 'Notifications', unread: 0, mark: 0, kept: 0, cap: 0, text: {}, rows: [] };
     var revision = 0;
     var reported = {};
     // What the player has open in the list; it survives the plugin's redraws and the phone's.
-    var ui = { filter: 'all', open: null, asking: false, limit: ROWS_AT_ONCE };
+    var ui = { filter: 'all', query: '', open: null, asking: false, limit: ROWS_AT_ONCE };
     // The rows of the last list by number: the plugin sends a row the page already has as its number alone.
     var known = {};
     // Every phone page the app is on, with the app's own parts in it, so a redraw finds them without searching.
@@ -148,9 +156,7 @@
             var rgb = KINDS[kind];
             var tile = '.sn-k-' + kind;
 
-            css += tile + '{color:rgb(' + rgb + ');border:1px solid rgba(' + rgb + ',0.45);' +
-                'background:linear-gradient(135deg,rgba(' + rgb + ',0.22),rgba(' + rgb + ',0.05))}' +
-                tile + ' .sn-kb{border:1.5px solid rgb(' + rgb + ');color:rgb(' + rgb + ')}';
+            css += tile + '{color:rgb(' + rgb + ');background:rgba(' + rgb + ',0.15)}' + tile + ' .sn-kb{color:rgb(' + rgb + ')}';
         }
 
         return css;
@@ -358,8 +364,10 @@
         var title = element(doc, 'div', 'title');
         var name = element(doc, 'span', 't-name', view.label);
         var fresh = element(doc, 'span', 'sn-new slnotify-hidden');
-        var readAll = element(doc, 'div', 'sn-iconbtn sn-readall');
         var day = element(doc, 'div', 'sn-day slnotify-hidden');
+        var tools = element(doc, 'div', 'sn-tools');
+        var find = element(doc, 'label', 'sn-find');
+        var input = element(doc, 'input', '');
         var filters = element(doc, 'div', 'sn-filters');
         var scroll = element(doc, 'div', 'list-scroll sn-scroll');
         var foot = element(doc, 'div', 'sn-foot');
@@ -369,12 +377,13 @@
         listen(back, 'click', function () { closeList(phone); });
         title.appendChild(name);
         title.appendChild(fresh);
-        readAll.appendChild(icon(doc, P.checks));
-        onClick(readAll, function () { markAllRead(); });
         head.appendChild(back);
         head.appendChild(title);
-        head.appendChild(readAll);
         head.appendChild(day);
+        input.setAttribute('type', 'text');
+        listen(input, 'input', function () { search(input.value); });
+        find.appendChild(icon(doc, P.find));
+        find.appendChild(input);
 
         // The filter chips are made once; each draw changes only their words, counts and which is on.
         FILTERS.forEach(function (filter) {
@@ -385,9 +394,12 @@
             chip.appendChild(label);
             chip.appendChild(count);
             onClick(chip, function () {
+                if (ui.filter !== filter) ui.open = null;
+
                 ui.filter = filter;
                 ui.limit = ROWS_AT_ONCE;
                 changed();
+                scroll.scrollTop = 0;
             });
             filters.appendChild(chip);
             chips[filter] = { chip: chip, label: label, count: count };
@@ -401,11 +413,13 @@
             if (line) expand(line.__snRow.seq, false);
         });
         panelView.appendChild(head);
-        panelView.appendChild(filters);
+        tools.appendChild(find);
+        tools.appendChild(filters);
+        panelView.appendChild(tools);
         panelView.appendChild(scroll);
         panelView.appendChild(foot);
         panelView.__snRefs = {
-            phone: phone, name: name, fresh: fresh, readAll: readAll, day: day, filters: filters, chips: chips, scroll: scroll, foot: foot,
+            phone: phone, name: name, fresh: fresh, day: day, tools: tools, input: input, chips: chips, scroll: scroll, foot: foot,
             footKey: null, footText: null, nodes: {}, revision: -1, rowsRevision: -1, rowsLimit: -1, reveal: null, revealLimit: -1, revealNode: null
         };
 
@@ -458,6 +472,7 @@
 
         if (seq !== undefined) {
             ui.filter = 'all';
+            ui.query = '';
             ui.asking = false;
             expand(seq, true);
         }
@@ -469,6 +484,9 @@
 
     function closeList(phone) {
         if (phone.view) setClass(phone.view, 'is-active', false);
+
+        // A search left behind would hide new notices the next time the list opens.
+        search('');
     }
 
     // The plugin's next list says the same; until it comes, the page shows the change by the next frame.
@@ -495,6 +513,16 @@
         row.unread = false;
         view.unread = Math.max(0, (view.unread || 0) - 1);
         post('read|' + row.seq);
+    }
+
+    function search(text) {
+        var query = String(text || '').trim().toLowerCase();
+
+        if (query === ui.query) return;
+
+        ui.query = query;
+        ui.limit = ROWS_AT_ONCE;
+        changed();
     }
 
     function expand(seq, isOnly) {
@@ -531,12 +559,13 @@
             var state = doc.getElementById('app')._vnode.component.setupState.state;
             var label = state && state.localText && state.localText.dayLabel;
 
-            if (label) return String(label);
+            // English comes in capitals, made for the phone's clock.
+            if (label) return String(label).replace(/^DAY\b/, 'Day');
         } catch (e) {
             // An older or newer phone page; the fallback below reads the same.
         }
 
-        return 'DAY {0}';
+        return 'Day {0}';
     }
 
     function dayText(label, day) {
@@ -549,10 +578,32 @@
         return (row.hour < 10 ? '0' : '') + row.hour + ':00';
     }
 
-    function isShown(row, filter) {
+    // The words a search looks in, put together once per row.
+    function searchText(row) {
+        if (row.__find === undefined) {
+            var parts = [row.title, row.body, row.source];
+
+            for (var i = 0; row.items && i < row.items.length; i++) parts.push(row.items[i].name);
+
+            row.__find = parts.join('\n').toLowerCase();
+        }
+
+        return row.__find;
+    }
+
+    function isFound(row) {
+        return !ui.query || searchText(row).indexOf(ui.query) >= 0;
+    }
+
+    // Opening a notice marks it read, so the open one stays in the unread list until it is closed.
+    function isInFilter(row, filter) {
         if (filter === 'all') return true;
 
-        return filter === 'unread' ? !!row.unread : row.cat === filter;
+        return filter === 'unread' ? !!row.unread || row.seq === ui.open : row.cat === filter;
+    }
+
+    function isShown(row, filter) {
+        return isInFilter(row, filter) && isFound(row);
     }
 
     function tile(doc, row) {
@@ -707,26 +758,31 @@
     }
 
     function drawHead(refs, label) {
-        var tip = word('markRead');
         var hasDay = typeof view.today === 'number';
 
         setText(refs.name, view.label);
         setText(refs.fresh, word('new').replace('{0}', String(view.unread)));
         show(refs.fresh, view.unread > 0);
 
-        if (refs.readAll.getAttribute('data-tip') !== tip) refs.readAll.setAttribute('data-tip', tip);
-
-        setClass(refs.readAll, 'sn-off', !(view.unread > 0));
         setText(refs.day, hasDay ? dayText(label, view.today) : '');
         show(refs.day, hasDay);
     }
 
     function drawFilters(refs) {
-        show(refs.filters, view.rows.length > 0);
+        var hint = word('search');
 
-        var counts = { all: view.rows.length, unread: 0, popup: 0, msg: 0, mod: 0 };
+        show(refs.tools, view.rows.length > 0);
+
+        if (refs.input.getAttribute('placeholder') !== hint) refs.input.setAttribute('placeholder', hint);
+        if (!ui.query && refs.input.value) refs.input.value = '';
+
+        var counts = { all: 0, unread: 0, popup: 0, msg: 0, mod: 0 };
 
         for (var i = 0; i < view.rows.length; i++) {
+            if (!isFound(view.rows[i])) continue;
+
+            counts.all++;
+
             if (view.rows[i].unread) counts.unread++;
             if (counts[view.rows[i].cat] !== undefined) counts[view.rows[i].cat]++;
         }
@@ -819,7 +875,11 @@
                 wanted.push(line);
             }
 
-            if (wanted.length === 0) wanted.push(keep(old, nodes, 'none', sameText, function () { return emptyBlock(doc, word('emptyFilter'), ''); }));
+            if (wanted.length === 0) {
+                var none = ui.query ? 'emptySearch' : 'emptyFilter';
+
+                wanted.push(keep(old, nodes, none, sameText, function () { return emptyBlock(doc, word(none), ''); }));
+            }
 
             if (isCut) {
                 var more = keep(old, nodes, 'more', function () { return true; }, function () { return element(doc, 'div', 'sn-more-rows'); });
@@ -885,7 +945,7 @@
     function drawFoot(phone, refs) {
         var doc = phone.doc;
         var foot = refs.foot;
-        var key = (ui.asking ? 'ask' : 'kept') + '|' + (view.kept || 0) + '|' + (view.cap || 0);
+        var key = (ui.asking ? 'ask' : 'kept') + '|' + (view.kept || 0) + '|' + (view.cap || 0) + '|' + (view.unread > 0);
 
         show(foot, view.rows.length > 0);
 
@@ -911,7 +971,12 @@
             return;
         }
 
-        var wipe = element(doc, 'div', 'sn-clear');
+        var readAll = element(doc, 'div', view.unread > 0 ? 'sn-btn sn-readall' : 'sn-btn sn-readall sn-off');
+        var wipe = element(doc, 'div', 'sn-btn sn-clear');
+
+        readAll.appendChild(icon(doc, P.checks));
+        readAll.appendChild(element(doc, 'span', '', word('markRead')));
+        onClick(readAll, function () { markAllRead(); });
 
         wipe.appendChild(icon(doc, P.trash));
         wipe.appendChild(element(doc, 'span', '', word('clear')));
@@ -920,6 +985,7 @@
             changed();
         });
         foot.appendChild(element(doc, 'span', 'sn-kept', word('kept').replace('{0}', String(view.kept || 0)).replace('{1}', String(view.cap || 0))));
+        foot.appendChild(readAll);
         foot.appendChild(wipe);
     }
 

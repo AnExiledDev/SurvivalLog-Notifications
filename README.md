@@ -11,7 +11,7 @@ Survival Log stops play with a popup for many things that only need a glance: a 
 - **Short messages and unlocks**: the game's short messages, system unlocks and new survivor unlocks show as toasts, which are bigger and stay on screen longer. You can also let the game show them as usual and still keep a copy on the phone.
 - **Basket return**: you get a toast when your neighbor's or companion's basket comes back with return gifts. Without the mod, the game only sends a text message.
 - **Repeated messages merge**: when the same message comes several times in a row, you get one toast with a count (x2, x3, ...) instead of a stack of copies. Only messages that match exactly are merged.
-- **Phone app**: a Notifications app on the phone's home screen lists every notice from the current save, newest first and grouped by game day. Each notice shows where it came from, the hour, and how many times it came in. Filters let you show only new notices, popups, messages, or notices from other mods. The app icon shows how many notices are new, and the home screen shows the newest three.
+- **Phone app**: a Notifications app on the phone's home screen lists every notice from the current save, newest first and grouped by game day. Each notice shows where it came from, the hour, and how many times it came in. Filters let you show only new notices, popups, messages, or notices from other mods, and a search box finds a notice by its words or its items. "Mark all read" and "Clear list" are at the bottom. The app icon shows how many notices are new, and the home screen shows the newest three.
 - **Details in the list**: click a notice in the list to see its details, such as the items you got and how many, or what a wish gave you. If the notice came from a popup, "Open popup" closes the phone and shows that popup again.
 - **Read and clear**: a notice stays new until you open it. "Mark all read" marks every notice as read. "Clear list" asks first, then empties the list for this save.
 - **One list per save**: each save has its own list, which keeps the newest 500 notices. Load that save again and its list is still there.
@@ -55,7 +55,7 @@ How long toasts stay on screen, which corner they use, and whether they show at 
 
 ## Troubleshooting
 
-Check `BepInEx\LogOutput.log` for `===== Notifications 0.4.15 started`. The same lines, and anything that went wrong, are in `BepInEx\notifications.log`, which survives restarts.
+Check `BepInEx\LogOutput.log` for `===== Notifications 0.5.0 started`. The same lines, and anything that went wrong, are in `BepInEx\notifications.log`, which survives restarts.
 
 If a saved list can't be read, the mod renames it with a `.bad` ending in `BepInEx\config\notifications` and starts a new list, so the old one is never written over.
 

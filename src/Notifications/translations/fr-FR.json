@@ -75,11 +75,6 @@
       "zh": "模组",
       "text": "Mods"
     },
-    "Notifications.NoteTexts.PhoneWords.today": {
-      "en": "TODAY",
-      "zh": "今天",
-      "text": "AUJOURD'HUI"
-    },
     "Notifications.NoteTexts.PhoneWords.open": {
       "en": "Open popup",
       "zh": "打开弹窗",
@@ -150,10 +145,20 @@
       "zh": "查看全部",
       "text": "Tout voir"
     },
-    "Notifications.NoteTexts.PhoneWords.recent": {
-      "en": "NOTIFICATIONS",
-      "zh": "通知",
-      "text": "NOTIFICATIONS"
+    "Notifications.NoteTexts.PhoneWords.today": {
+      "en": "Today",
+      "zh": "今天",
+      "text": "Aujourd'hui"
+    },
+    "Notifications.NoteTexts.PhoneWords.search": {
+      "en": "Search notices",
+      "zh": "搜索通知",
+      "text": "Chercher une notification"
+    },
+    "Notifications.NoteTexts.PhoneWords.emptySearch": {
+      "en": "Nothing matches.",
+      "zh": "没有匹配项。",
+      "text": "Aucun résultat."
     },
     "Notifications.about.Name": {
       "en": "Notifications",
