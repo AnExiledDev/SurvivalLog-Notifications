@@ -8,6 +8,7 @@
 - "Mark all read" is now a button with words at the bottom, next to "Clear list".
 - Long titles wrap instead of being cut off.
 - Fixed: opening a notice in the Unread list made it disappear. It now stays until you close it.
+- Made for Survival Log 1.3.25706.
 
 ## 0.4.15
 
