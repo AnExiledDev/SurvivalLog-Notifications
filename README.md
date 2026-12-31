@@ -43,7 +43,7 @@ Delete `Notifications.dll` from the `BepInEx\plugins` folder. For a clean slate,
 
 Settings live in `BepInEx\config\com.dev.survivallog.notifications.cfg`, created the first time the game starts with the mod. Change them in game on the Mod Manager's Mods screen, where they take effect at once, or edit the file while the game is closed. Each setting in the cfg file is explained in English and Simplified Chinese. See [CONFIG.md](CONFIG.md) for every setting.
 
-The phone app and the mod's toasts follow the game's language: English, Chinese, Korean, Japanese, Russian or French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+The phone app and the mod's toasts follow the game's language: English, Chinese, Korean, Japanese, Russian, French or Spanish. Korean, Japanese, Russian, French and Spanish are machine translations and need Exiled's Toolkit 0.47.0 or later (0.53.1 for Spanish). The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 
 How long toasts stay on screen, which corner they use, and whether they show at all are Exiled's Toolkit settings. With the Toolkit's toasts turned off, every popup shows as usual and the phone list still keeps a copy of everything.
 
@@ -55,7 +55,7 @@ How long toasts stay on screen, which corner they use, and whether they show at 
 
 ## Troubleshooting
 
-Check `BepInEx\LogOutput.log` for `===== Notifications 0.5.0 started`. The same lines, and anything that went wrong, are in `BepInEx\notifications.log`, which survives restarts.
+Check `BepInEx\LogOutput.log` for `===== Notifications 0.5.1 started`. The same lines, and anything that went wrong, are in `BepInEx\notifications.log`, which survives restarts.
 
 If a saved list can't be read, the mod renames it with a `.bad` ending in `BepInEx\config\notifications` and starts a new list, so the old one is never written over.
 

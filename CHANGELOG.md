@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
+
 ## 0.5.0
 
 - The phone app has a new look that matches the other mods' new screens.
